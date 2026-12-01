@@ -179,9 +179,56 @@ p{text-wrap:pretty}
 .proc li.d0{transition-delay:0ms}.proc li.d1{transition-delay:70ms}.proc li.d2{transition-delay:140ms}.proc li.d3{transition-delay:210ms}.proc li.d4{transition-delay:280ms}
 .map svg{--ox:775.1px;--oy:423.8px}
 .map .i0{--i:0}.map .i1{--i:1}.map .i2{--i:2}.map .i3{--i:3}.map .i4{--i:4}.map .i5{--i:5}.map .i6{--i:6}.map .i7{--i:7}.map .i8{--i:8}.map .i9{--i:9}.map .i10{--i:10}
-.hq--ai{--mar:1155/1321}
+.hq--ai{--mar:1155/1321}.h7__m{--mar:1155/1321;--har:2752/1270}
 /* 1-test tuzatishlari (05-test.md, V6-01/05/06) */
 /* V6-01: reduced-motion'da lenta aylanmaydi — matn qatorlarga o'raladi, gorizontal aylantirish (va fokussiz scroll) yo'q */ @media (prefers-reduced-motion:reduce){.ann{overflow:clip}.ann__t{width:auto}.ann ul{flex-wrap:wrap;justify-content:center;padding:4px var(--gut)}.ann li{height:auto;min-height:28px;gap:14px;padding-right:14px;white-space:normal}.ann li::after{display:none}}@media (max-width:1100px){.cards--5,.proc{scroll-padding-inline:var(--gut)}}/* V6-06:telefonda dala matni yuqorida — fon gradienti yuqoridan pastga,butun eni bo'ylab */
 @media (max-width:767px){.field::before{background:linear-gradient(rgba(255,253,249,.96),rgba(255,253,249,.92) 62%,rgba(255,253,249,.4) 82%,transparent)}}
 /* 8-fikr (ustma-ust xira): banner kesimlari shaffof (alpha) — multiply kerak emas; u old supurgini orqadagisi va tola naqshi
-   ustida shaffof qilib, «tuman» berardi. Endi har surat to'liq qoplaydi. Soya sinab ko'rildi va olinmadi: tuklar orasidan o'tib rangni loyqalashtiradi. Kesim chetidagi oq halo scripts/yengil-v6-kesim-tozala.mjs da tozalangan */ .banner__m img{mix-blend-mode:normal}
+   ustida shaffof qilib, «tuman» berardi. Endi har surat to'liq qoplaydi. Soya sinab ko'rildi va olinmadi: tuklar orasidan o'tib rangni loyqalashtiradi. Kesim chetidagi oq halo scripts/yengil-v6-kesim-tozala.mjs da tozalangan */ .banner__m img{mix-blend-mode:normal}/* ===== v7:bo'limlar uyg'un (egasining v7-fikri,2026-12-01) ===== Namuna — «От поля до фуры» (3-fikr):krem fon,yumaloq kesim,aniq chegara. Tizim:sahifa foni qog'oz; krem bloklar — ekran chetidan --edge ichkarida turgan yumaloq panel (.cream.sec, .ft);
+   katta vizual bloklar (S/C/L, «Из каталога») ham shu chekkada. Panel ichidagi matn tashqaridagi matn bilan bir chiziqda (--gi).
+   2-aylanma (egasi: «oq bo'yashni kamaytir dedim,oddiy rasm qo'ygandek bo'lib qolibdi»):hero va dala rasmlari yana ekranga eriydi — lekin v6 dagi oq dog' emas: qisqa, yumshoq chekka, KREM fonga; markazi tiniq, matn rasm ustida emas. */
+:root{--edge:clamp(8px,1.6vw,24px);--r-x:clamp(20px,2.2vw,32px);--gi:max(16px,calc(var(--gut) - var(--edge)));--cream-3:#f4ead8}
+
+/* --- panellar --- */
+.cream.sec,.ft{margin-inline:var(--edge);border-radius:var(--r-x)}
+.cream.sec{overflow:clip}
+.cream.sec+.cream.sec,.fld+.cream.sec{margin-top:var(--edge)}
+.cream .wrap,.ft .wrap{width:min(var(--wrap),100% - 2*var(--gi))}
+.ft{margin-bottom:var(--edge)}
+@media (max-width:1100px){
+  .cream .cards--5,.cream .proc{margin-inline:calc(-1*var(--gi));padding-inline:var(--gi);scroll-padding-inline:var(--gi)}
+}
+
+/* --- 1. hero (2-aylanma): krem tasma, rasm unga qisqa chekka bilan eriydi; tasma pastda qog'ozga silliq o'tadi.
+   80% masshtabdagi chok v6 da matn ortidagi oq radial dog'ning (.hq__t::before) chetidan edi — bunday qatlam endi yo'q:
+   niqob rasmning o'z qutisiga qo'yilgan, qutining cheti har doim shaffof. Rasm foni ham krem (_asbob/ai7.py) --- */
+/* qog'ozga o'tish rasmdan pastda: rasm chekkasi krem ustida eriydi, oq ustida emas */
+.h7{position:relative;padding-top:clamp(28px,4vw,64px);padding-bottom:clamp(36px,4vw,64px);background:linear-gradient(var(--cream) 0,var(--cream) calc(100% - clamp(36px,4vw,64px)),var(--paper) 100%)}
+.h7__t{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:end;margin-bottom:clamp(8px,1.4vw,20px)}
+.h7 h1{max-width:11em}
+.h7 .txt{font-size:1.1875rem;color:var(--ink-2)}
+.h7 .hq__cta{margin-top:24px}
+/* 5-aylanma (egasi: «qancha tepada turgan bo'lsa,shu holiga qaytar,faqat o'chgan joyini tikla»): 2-aylanma AYNAN —
+   nisbat 2752/1150, kesim 50% 80%, erish yon 6%, past 15%, belgi 11%. Bitta farq: tepa erishi 7% → 1,5%
+   (dasta uchlari va bog'ichlar o'chmaydi; rasm ishlovida ham to'yingan piksellar siljimaydi — ai7.py) */ /* 6-aylanma («birikkan joyi o'ta bilinib qolgan»): rasm tepaga 120 asl qator devor bilan kengaygan (ai7.py, 2752×1270), devor tepada
+   shaffof bo'lib kremga eriydi (alfa rasmning o'zida, faqat rangsiz devorda). Quti shu kengaytmaga yuqoriga suriladi:
+   margin-top = −120/2752 eni — 2-aylanma oynasi (2752/1150) ekranda aynan o'z joyida. Kengaytma matn qatori ostiga kiradi */ .h7__t{position:relative;z-index:1}.h7__m{position:relative;margin:calc(-120 / 2752 * 100%) 0 0;aspect-ratio:var(--har);pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 1%,#000 86.42%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 1%,#000 86.42%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}.h7__m picture,.h7__m img{display:block;width:100%;height:100%}.h7__m img{object-fit:cover;object-position:50% 80%}.h7__cap{position:absolute;right:max(16px,7%);top:19.4%;padding:4px 12px;border-radius:999px;background:var(--paper);box-shadow:0 0 0 1px var(--line);font-size:.8125rem;color:var(--ink-2)}.h7+.wrap .facts{margin-top:clamp(16px,2vw,28px)}/* --- 2. S/C/L:ekran eniga,har qator alohida yumaloq panel;qiya chok — qog'oz rangidagi aniq chiziq --- */
+.sset{margin-inline:var(--edge);gap:var(--edge);padding:0;border-radius:0;background:none;overflow:visible}
+.srow{height:clamp(240px,21vw,360px);border-radius:var(--r-x);overflow:hidden;background:var(--paper)}
+.srow__l{background:var(--fiber),var(--cream)}
+.srow__p,.srow__p:nth-child(4){background:var(--cream-3)}
+.srow__p:nth-child(3){background:var(--cream-2)}
+.srow__p::after{display:none}
+.srow__p img{filter:drop-shadow(0 10px 12px rgba(80,55,20,.16))}
+.srow__p .code{background:var(--paper);box-shadow:0 0 0 1px var(--line)}
+@media (hover:hover){.srow__p:hover{background:#efe2c6}}
+
+/* --- 2a. «Из каталога» (2-aylanma): kartalar qatori S/C/L bilan bir enda (ekran cheti --edge), kartalar kattaroq --- */
+.cards--keng{margin-inline:var(--edge);gap:32px clamp(12px,1.4vw,24px)}
+.cards--keng .card h3{font-size:clamp(1rem,.85rem + .3vw,1.1875rem)}
+@media (max-width:1100px){.cards--keng{margin-inline:0;padding-inline:var(--gut);scroll-padding-inline:var(--gut)}}
+
+/* --- 4. dala (4-aylanma, egasi: «juda bo'sh bo'lib qolgan»; miya: rasm butun ekran eniga): rasm to'liq enda,chekkalari krem fonga ingichka eriydi (yon 3%,tepa/past 4%) — sut rang tuman yo'q. Matn rasm ustida kichik yaxlit krem kartada
+   (gradient emas: u yana oqarish bo'lardi). Telefonda karta rasm ostida,krem fonda --- */ .fld{--fp:clamp(24px,3vw,48px);position:relative;display:grid;align-items:center;padding-block:var(--fp);overflow:hidden;background:linear-gradient(var(--paper),var(--cream) var(--fp),var(--cream) calc(100% - var(--fp)),var(--paper))}.fld__m{grid-area:1/1;position:relative;aspect-ratio:2400/980;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}.fld__m picture,.fld__m img{display:block;width:100%;height:100%}.fld__m img{object-fit:cover;object-position:50% 0}.fld .ill{position:absolute;z-index:1;right:max(16px,4%);top:8%;bottom:auto;background:var(--paper);box-shadow:0 0 0 1px var(--line)}.fld__c{grid-area:1/1;position:relative;z-index:1;width:min(var(--wrap),100% - 2*var(--gut));margin-inline:auto}/* 6-aylanma qo'shimcha (egasi: «bu yer juda oqish»): oq yorug'lik ham,karta ham yo'q. Matn rasmning tabiiy och joyida — toza
+   osmonda (o'lchandi:ikkala rasmda ham eni 50–80% oralig'ida osmon balandlikning 31–37% igacha toza). Kesim tepadan (50% 0),
+   matn wrap markazidan boshlanadi, to'q rang osmon ustida o'qiladi. Rasm o'z rangida,chekkalari faqat ingichka eriydi */ .fld__c{align-self:start;padding-top:clamp(28px,3.2vw,56px)}.fld__k{max-width:min(24rem,36vw);margin-left:50%}.fld__k p{margin-top:12px;color:var(--ink-2)}.fld__k h2{font-size:clamp(1.75rem,1.2rem + 1.4vw,2.5rem);text-wrap:balance}@media (max-width:1179px){.fld{display:block}.fld__c{padding-top:0;margin-top:20px}.fld__k{max-width:40rem;margin-left:0}}/* --- 5. aloqa:alohida oq karta yo'q, kontent krem panelning o'zida;tugma va zapros qatori — qog'oz kartalar --- */ .cbox{padding:0;border-radius:0;background:none;box-shadow:none}.cream .zap{background:var(--paper)}@media (max-width:767px){.h7{padding-top:20px}.h7__t{grid-template-columns:1fr;gap:14px;margin-bottom:12px}.h7 .txt{font-size:1.0625rem}.h7 .hq__cta .btn{flex:1 1 100%}.h7__m{margin-top:0;aspect-ratio:var(--mar);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 1.5%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 1.5%,#000 86%,transparent)}.h7__m img{object-position:50% 70%}.h7__cap{top:7%;right:16px}.sset{--k:22px}.srow{height:auto}.fld{display:block}.fld__m{aspect-ratio:4/3;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(transparent,#000 4%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(transparent,#000 4%,#000 94%,transparent)}.fld .ill{top:calc(var(--fp) + 12px);right:16px}.fld__c{margin-top:18px}.fld__k{max-width:none;margin-left:0;padding:0;background:none}}
