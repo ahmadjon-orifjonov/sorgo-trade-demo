@@ -3,7 +3,7 @@
 name: sorgotrade.uz kuzatuvi
 on:
   schedule:
-    - cron: '7,37 * * * *'
+    - cron: '13,43 * * * *'
   workflow_dispatch:
 permissions: {}
 jobs:
