@@ -1,0 +1,37 @@
+# sorgotrade.uz kuzatuvi: har 30 daqiqada sayt ochilishini va sertifikat muddatini tekshiradi.
+# Tekshiruv yiqilsa, GitHub repo egasiga pochta orqali xabar yuboradi (Actions bildirishnomalari).
+name: sorgotrade.uz kuzatuvi
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  tekshir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Sahifalar ochiladimi
+        run: |
+          set -e
+          B=https://sorgotrade.uz
+          tek() { # yo'l, kutilgan kod, (ixtiyoriy) sahifada bo'lishi kerak matn
+            for i in 1 2 3; do
+              c=$(curl -s -o /tmp/s --max-time 20 -w '%{http_code}' "$B$1" || true)
+              if [ "$c" = "$2" ] && { [ -z "${3:-}" ] || grep -q "$3" /tmp/s; }; then echo "OK $1 $c"; return 0; fi
+              sleep 20
+            done
+            echo "XATO: $1 -> $c (kutilgan $2)"; return 1
+          }
+          tek /ru/ 200 'Sorgo Trade'
+          tek /en/ 200 'Sorgo Trade'
+          tek /ru/katalog/ 200
+          tek /sitemap.xml 200
+          tek / 301
+      - name: Sertifikat muddati (14 kundan ko'p qolgan bo'lsin)
+        run: |
+          set -e
+          e=$(echo | openssl s_client -servername sorgotrade.uz -connect sorgotrade.uz:443 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
+          k=$(( ($(date -d "$e" +%s) - $(date +%s)) / 86400 ))
+          echo "sertifikat: $e ($k kun qoldi)"
+          [ "$k" -gt 14 ] || { echo "XATO: sertifikat muddati tugayapti"; exit 1; }
