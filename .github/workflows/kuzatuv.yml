@@ -1,6 +1,8 @@
-# sorgotrade.uz kuzatuvi: har 30 daqiqada sayt ochilishini va sertifikat muddatini tekshiradi.
+# veniki.uz kuzatuvi (2026-12-09 dan asosiy domen; sorgotrade.uz -> 301 veniki.uz).
+# Sayt ochilishini, eski domen yo'naltirishini va ikkala sertifikat muddatini tekshiradi.
 # Tekshiruv yiqilsa, GitHub repo egasiga pochta orqali xabar yuboradi (Actions bildirishnomalari).
-name: sorgotrade.uz kuzatuvi
+# Eslatma: GitHub jadvalni kafolatlamaydi — amalda bir necha soatda bir ishlaydi.
+name: veniki.uz kuzatuvi
 on:
   schedule:
     - cron: '13,43 * * * *'
@@ -14,7 +16,7 @@ jobs:
       - name: Sahifalar ochiladimi
         run: |
           set -e
-          B=https://sorgotrade.uz
+          B=https://veniki.uz
           tek() { # yo'l, kutilgan kod, (ixtiyoriy) sahifada bo'lishi kerak matn
             for i in 1 2 3; do
               c=$(curl -s -o /tmp/s --max-time 20 -w '%{http_code}' "$B$1" || true)
@@ -28,10 +30,20 @@ jobs:
           tek /ru/katalog/ 200
           tek /sitemap.xml 200
           tek / 301
-      - name: Sertifikat muddati (14 kundan ko'p qolgan bo'lsin)
+      - name: Eski domen veniki.uz ga yo'naltiradimi
         run: |
           set -e
-          e=$(echo | openssl s_client -servername sorgotrade.uz -connect sorgotrade.uz:443 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
-          k=$(( ($(date -d "$e" +%s) - $(date +%s)) / 86400 ))
-          echo "sertifikat: $e ($k kun qoldi)"
-          [ "$k" -gt 14 ] || { echo "XATO: sertifikat muddati tugayapti"; exit 1; }
+          for u in https://sorgotrade.uz/ru/katalog/ https://www.sorgotrade.uz/ru/ http://sorgotrade.uz/en/; do
+            r=$(curl -s -o /dev/null --max-time 20 -w '%{http_code} %{redirect_url}' "$u" || true)
+            k="301 ${u/#*sorgotrade.uz/https://veniki.uz}"
+            [ "$r" = "$k" ] && echo "OK $u -> ${k#301 }" || { echo "XATO: $u -> $r (kutilgan $k)"; exit 1; }
+          done
+      - name: Sertifikatlar muddati (14 kundan ko'p qolgan bo'lsin)
+        run: |
+          set -e
+          for d in veniki.uz sorgotrade.uz; do
+            e=$(echo | openssl s_client -servername "$d" -connect "$d:443" 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
+            k=$(( ($(date -d "$e" +%s) - $(date +%s)) / 86400 ))
+            echo "$d sertifikati: $e ($k kun qoldi)"
+            [ "$k" -gt 14 ] || { echo "XATO: $d sertifikati muddati tugayapti"; exit 1; }
+          done
